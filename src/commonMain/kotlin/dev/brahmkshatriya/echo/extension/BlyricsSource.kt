@@ -18,7 +18,7 @@ internal class BlyricsSource : LyricsSource {
         if (query.durationSec <= 0) return emptyList()
         val url = requestUrl(track, settings)
         throttle.await()
-        val ttml = runCatching { fetchTtml(url) }.getOrNull() ?: return emptyList()
+        val ttml = runCatching { fetchTtml(http, url) }.getOrNull() ?: return emptyList()
         if (ttml.isBlank()) return emptyList()
         return listOf(
             Lyrics(
