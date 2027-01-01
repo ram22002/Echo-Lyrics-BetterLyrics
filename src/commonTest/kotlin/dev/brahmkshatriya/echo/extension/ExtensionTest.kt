@@ -13,7 +13,7 @@ class ExtensionTest {
         id = "echo_lyrics_betterlyrics"
         packageId = "dev.brahmkshatriya.echo.extension.echo_lyrics_betterlyrics"
         name = "BetterLyrics (bLyrics)"
-        version = "1.1.1"
+        version = "1.1.2"
         permissions { http("lyrics-api.boidu.dev") }
     }
 
