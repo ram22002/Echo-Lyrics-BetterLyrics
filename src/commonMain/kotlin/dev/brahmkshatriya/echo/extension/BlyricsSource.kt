@@ -24,7 +24,7 @@ internal class BlyricsSource : LyricsSource {
             Lyrics(
                 id = "blyrics:" + candidateId(query.title, query.artist, query.durationSec),
                 title = track.title,
-                subtitle = "${query.artist} • word synced",
+                subtitle = "${query.artist} • Word-synced",
                 content = null,
                 extras = mapOf("url" to url),
             ),
