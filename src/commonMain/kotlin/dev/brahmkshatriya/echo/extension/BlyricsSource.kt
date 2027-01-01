@@ -34,13 +34,13 @@ internal class BlyricsSource : LyricsSource {
     override suspend fun load(http: HttpClient, lyrics: Lyrics, settings: LyricsSettings?): Lyrics {
         val url = lyrics.extras["url"] ?: throw LyricsException("bLyrics candidate is missing its query")
         throttle.await()
-        val ttml = fetchTtml(url)
+        val ttml = fetchTtml(http, url)
         val lines = Ttml.parse(ttml)
         if (lines.isEmpty()) throw LyricsException("bLyrics returned no usable lyrics")
         return lyrics.copy(content = timed(lines, wordLevel = lines.any { it.words.size > 1 }))
     }
 
-    private suspend fun fetchTtml(url: String): String {
+    private suspend fun fetchTtml(http: HttpClient, url: String): String {
         val body = Http.get(http, url)
         val root = Http.json(body).obj() ?: return ""
         return root.str("ttml").orEmpty()
